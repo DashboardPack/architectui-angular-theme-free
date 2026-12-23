@@ -37,6 +37,7 @@ speed-measure-plugin.json
 /coverage
 /libpeerconnection.log
 npm-debug.log
+serve-*.log
 yarn-error.log
 testem.log
 /typings
