@@ -1,0 +1,4 @@
+# Download package:
+#   git archive --prefix=architectui-angular-theme-free/ -o architectui-angular-theme-free.zip HEAD
+CLAUDE.md export-ignore
+.gitattributes export-ignore
