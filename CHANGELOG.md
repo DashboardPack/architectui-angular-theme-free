@@ -44,7 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ng generate component` creates the file and class names that the template uses (`my-page.component.ts`, `MyPageComponent`)
 - The buttons in the headers of the Revenue Trend and Tasks List cards stood below the title instead of on the right
 - Spelling mistakes in page descriptions, widget labels and sample text
-- The Icons page announced flag icons, which the template does not contain
+- The Icons page announced a set of country flag icons that is not part of the template
 - Links and the clone address in the README
 - The Angular CLI usage-statistics ID of the maintainers is no longer in `angular.json`; statistics are switched off for the project
 
