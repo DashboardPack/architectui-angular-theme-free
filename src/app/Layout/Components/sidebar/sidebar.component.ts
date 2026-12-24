@@ -16,13 +16,15 @@ import {ActivatedRoute} from '@angular/router';
       max-height: 0 !important;
       overflow: hidden !important;
       opacity: 0 !important;
-      transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out !important;
+      visibility: hidden; /* keeps the links of a closed menu out of the tab order */
+      transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0.3s !important;
       position: relative !important;
     }
     
     .vsm-dropdown-show {
       max-height: 500px !important;
       opacity: 1 !important;
+      visibility: visible;
     }
     
     /* Arrow rotation - override existing transform */
@@ -105,7 +107,7 @@ export class SidebarComponent implements OnInit {
 
   onNavigate() {
     if (window.innerWidth < 1200) {
-      this.globals.toggleSidebarMobile.set(true);
+      this.globals.toggleSidebarMobile.set(false);
       this.globals.sidebarHover.set(false);
     }
   }

@@ -43,7 +43,6 @@ import {MessagesBoxComponent} from './Layout/Components/header/elements/messages
 
 // SIDEBAR
 import {SidebarComponent} from './Layout/Components/sidebar/sidebar.component';
-import {LogoComponent} from './Layout/Components/sidebar/elements/logo/logo.component';
 
 // FOOTER
 import {FooterComponent} from './Layout/Components/footer/footer.component';
@@ -69,7 +68,6 @@ import {ThemeOptions} from './theme-options';
 
     // SIDEBAR
     SidebarComponent,
-    LogoComponent,
 
     // FOOTER
     FooterComponent,
