@@ -9,7 +9,8 @@
  *      link leads to a page. Every component is used somewhere.
  *   3. Attributes and events that belong to a directive find their directive. When the module does not import
  *      it, or the name is out of date, Angular treats them as plain HTML and reports nothing.
- *   4. No button without a name for screen readers, no select without options, no white card header on white.
+ *   4. No button without a name for screen readers, no select without options, no white card header on white, no
+ *      dropdown menu whose entries the arrow keys cannot reach.
  *   5. No btn-primary and the like without btn, no icon class without a glyph, no known misspelling.
  *
  * Check 3 uses internal functions of @angular/compiler-cli. If an update of Angular breaks it, repair this file;
@@ -141,6 +142,10 @@ const hasText = (nodes) => (nodes ?? []).some((node) =>
   (node.name === 'img' && node.attributes.find((a) => a.name === 'alt')?.value) ||
   hasText(node.children) || hasText(node.branches));
 
+/** ng-bootstrap finds only entries that are direct children of the menu; @for and @if in between do no harm. */
+const hasEntries = (nodes) => (nodes ?? []).some((node) =>
+  (node.attributes ? !!attribute(node, 'ngbDropdownItem') : hasEntries(node.children) || hasEntries(node.branches)));
+
 let elements = 0;
 function visit(nodes, component, file, whiteText = false) {
   for (const node of nodes ?? []) {
@@ -154,6 +159,9 @@ function visit(nodes, component, file, whiteText = false) {
       }
       if (node.name === 'select' && !node.children.some((child) => child.name === 'option' || child.children)) {
         problems.push(`${at} select without options`);
+      }
+      if (attribute(node, 'ngbDropdownMenu') && !hasEntries(node.children)) {
+        problems.push(`${at} dropdown menu without direct ngbDropdownItem entries`);
       }
       const names = classes(node);
       if (whiteText && names.some((n) => /^card-(header|footer)$/.test(n)) && !names.some((n) => /^bg-/.test(n))) {
