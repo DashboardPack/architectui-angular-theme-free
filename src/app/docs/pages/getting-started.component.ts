@@ -7,14 +7,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GettingStartedComponent {
-  protected readonly install = `npm install`;
-  protected readonly serve = `ng serve`;
-  protected readonly build = `# Production build (production is the default configuration)
-ng build
+  protected readonly install = `npm ci`;
+  protected readonly serve = `npm start`;
+  protected readonly build = `# For the web root
+npm run build
 
-# Production build for subdirectory deployment (sets base-href)
-npm run build:prod`;
-  protected readonly quality = `ng test     # unit tests via Karma (zoneless)
-ng lint     # ESLint flat config`;
-  protected readonly generate = `ng generate component DemoPages/Dashboards/my-dashboard`;
+# For the folder /architectui-angular-free/
+npm run build:prod
+
+# For any other folder
+npm run build -- --base-href /admin/`;
+  protected readonly quality = `npm test        # unit tests in Chrome with Karma
+npm run lint    # ESLint`;
+  protected readonly generate = `npx ng generate component DemoPages/Dashboards/my-dashboard --module=dashboards`;
 }

@@ -16,17 +16,17 @@
 <h2>Linting</h2>
 <p>ESLint 10 with flat config (<code>eslint.config.js</code>) using angular-eslint and typescript-eslint:</p>
 <app-code-block lang="ts" [code]="eslint"></app-code-block>
-<p>Run it with <code>ng lint</code>.</p>
+<p>Run it with <code>npm run lint</code>.</p>
 
 <h2>Testing</h2>
 <p>
   Unit tests run on Karma + Jasmine via <code>@angular/build:karma</code>, in a
-  zoneless test setup. Run them with <code>ng test</code> (add
-  <code>--watch=false --browsers=ChromeHeadless</code> for CI).
+  zoneless test setup. Run them with <code>npm test</code>, on a build server with
+  <code>npm test -- --watch=false --browsers=ChromeHeadless</code>.
 </p>
 
 <div class="docs-note">
   Keeping the build on <code>@angular/build</code> means no webpack/webpack-dev-server,
-  faster cold starts, and a clean <code>npm audit</code>. See the
+  faster cold starts, and fewer packages to audit. See the
   <a routerLink="/docs/changelog">Changelog</a> for the migration details.
 </div>

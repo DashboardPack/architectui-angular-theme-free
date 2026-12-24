@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-12-24
+
+### Angular 22.3, a lockfile, page titles and corrected documentation
+
+### Added
+
+- `package-lock.json`: `npm ci` now installs exactly the versions this release was tested with
+- Every page has its own browser title (`title` in the routes, `src/app/page-title.strategy.ts`); before, all pages had the same one
+- Unit tests for the code samples in `/docs`
+
+### Changed
+
+- **Angular 22.2 → 22.3** (core, cli, build, cdk, compiler-cli, …), Chart.js 4.6.3, angular-eslint 22.9, ESLint 10.17, typescript-eslint 8.77, jasmine-core 6.3
+- `PROJECT_DOCUMENTATION.md` and `SERVER-CONFIG.md` rewritten. The old versions described files and functions that are not in the template; the new code samples are compiled against it
+- Node.js versions in the documentation corrected to what Angular 22 supports: `^22.22.3`, `^24.15.0` or `>=26`
+
+### Fixed
+
+- `.htaccess` in the build: direct links gave an error when the app was installed in the web root or in a folder with another name, and Apache answered 500 for every page when `mod_headers` was not enabled
+- Code samples in `/docs` with numbers or HTML showed stray `class="tok-…"` text
+- The dropdown example that opens to the left had its arrow pointing down
+- Card titles on the Chart Boxes page use the Bootstrap 5 class for bold text
+- Links and the clone address in the README
+- The Angular CLI usage-statistics ID of the maintainers is no longer in `angular.json`; statistics are switched off for the project
+
+### Removed
+
+- Packages the template does not use: `@ngx-loading-bar/core`, `@ngx-loading-bar/router`, `chartjs-plugin-annotation`, `chartjs-plugin-datalabels`, `lodash-es`, `ts-node`, and the direct `sass` entry (`@angular/build` brings its own). Install them yourself if your own code imports them
+- The npm `overrides`, which are no longer needed
+- Unused files: the second `.htaccess` in the project root (the build uses `src/.htaccess`), `src/tslint.json`, `src/test.ts`, `src/tsconfig.app.json`, `src/tsconfig.spec.json`
+
+### Held back
+
+- TypeScript stays on 6.0.x: Angular 22 requires `>=6.0 <6.1`
+- `jasmine-core` stays on 6.x and `@types/jasmine` on 6: `karma-jasmine` 5.1 (latest) cannot load jasmine-core 7
+
 ## [3.4.1] - 2026-11-16
 
 ### Dependency refresh and Bootstrap 5.3.9

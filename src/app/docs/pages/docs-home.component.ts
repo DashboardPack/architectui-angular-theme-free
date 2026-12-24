@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocsHomeComponent {
-  protected readonly quickStart = `npm install
-ng serve        # dev server (Vite) at http://localhost:4200
-ng build        # production build`;
+  protected readonly quickStart = `npm ci          # installs the versions from package-lock.json
+npm start       # dev server at http://localhost:4200
+npm run build   # production build`;
 }

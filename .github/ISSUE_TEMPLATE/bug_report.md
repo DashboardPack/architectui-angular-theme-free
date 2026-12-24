@@ -25,9 +25,9 @@ If applicable, add screenshots to help explain your problem.
 **Environment (please complete the following information):**
  - OS: [e.g. Windows, macOS, Linux]
  - Browser: [e.g. Chrome, Safari, Firefox]
- - Version: [e.g. 22]
- - Angular Version: [e.g. 21.2.15]
- - Node Version: [e.g. 22.12.0]
+ - Browser Version: [e.g. 143]
+ - Angular Version: [e.g. 22.3.4]
+ - Node Version: [e.g. 24.15.0]
 
 **Additional context**
 Add any other context about the problem here.

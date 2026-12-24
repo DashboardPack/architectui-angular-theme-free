@@ -10,12 +10,10 @@
 
 <h2>Subdirectory deployment</h2>
 <p>
-  When deploying under a subdirectory such as
-  <code>https://example.com/architectui-angular-free/</code>, build with the matching
-  base href:
+  When deploying under a subdirectory, build with the matching base href:
 </p>
 <app-code-block lang="bash" [code]="buildSub"></app-code-block>
-<p>This sets the base href to <code>/architectui-angular-free/</code> and outputs to the same folder.</p>
+<p>The output goes to the same folder, <code>dist/architectui-angular-free/browser/</code>.</p>
 
 <h2>Server configuration</h2>
 <p>
@@ -24,14 +22,19 @@
 </p>
 
 <h3>Apache (.htaccess)</h3>
-<p>An <code>.htaccess</code> file is included in the project; copy it alongside the built files:</p>
+<p>
+  The build already contains an <code>.htaccess</code> file that works in the web root and
+  in any subfolder. Upload it with the other files. The server needs
+  <code>mod_rewrite</code> and <code>AllowOverride All</code>. The part that does the work:
+</p>
 <app-code-block lang="text" [code]="htaccess"></app-code-block>
 
 <h3>Nginx</h3>
-<p>Add a location block that rewrites to <code>index.html</code>:</p>
+<p>Add a location block that falls back to <code>index.html</code>:</p>
 <app-code-block lang="text" [code]="nginx"></app-code-block>
 
 <div class="docs-note">
-  After building with <code>npm run build:prod</code>, verify the base href in the
-  generated <code>index.html</code> matches your deployment path before uploading.
+  Before uploading, check that the base href in the generated <code>index.html</code>
+  matches the folder on your server. <code>SERVER-CONFIG.md</code> also has examples for
+  Express and IIS.
 </div>

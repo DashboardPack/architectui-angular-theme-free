@@ -12,7 +12,7 @@ export class LayoutSystemComponent {
     path: '',
     component: BaseLayoutComponent,   // dashboard shell
     children: [
-      { path: 'dashboards/analytics', component: AnalyticsComponent },
+      { path: 'dashboards/analytics', title: 'Analytics Dashboard', component: AnalyticsComponent },
       // …more dashboard pages
     ],
   },
@@ -20,7 +20,7 @@ export class LayoutSystemComponent {
     path: '',
     component: PagesLayoutComponent,  // minimal auth shell
     children: [
-      { path: 'pages/login-boxed', component: LoginBoxedComponent },
+      { path: 'pages/login-boxed', title: 'Login', component: LoginBoxedComponent },
     ],
   },
 ];`;

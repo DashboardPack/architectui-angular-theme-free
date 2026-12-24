@@ -19,7 +19,10 @@
   Update them through <code>ConfigService</code>:
 </p>
 <app-code-block lang="ts" [code]="runtimeTheme"></app-code-block>
-<p>Any Bootstrap background utility works as a theme value, for example:</p>
+<p>
+  Any Bootstrap background utility works as a theme value. Add <code>text-lighter</code>
+  for light text on a dark background:
+</p>
 <ul>
   <li><code>bg-primary</code></li>
   <li><code>bg-success</code></li>
@@ -34,6 +37,6 @@
 </p>
 
 <div class="docs-note">
-  Header/sidebar theme values are persisted in the NgRx store — see
+  The values stay in the NgRx store until the page is reloaded. See
   <a routerLink="/docs/state">State &amp; Signals</a>.
 </div>
