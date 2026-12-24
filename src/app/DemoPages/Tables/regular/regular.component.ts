@@ -1,4 +1,4 @@
-import {Component, ChangeDetectionStrategy} from '@angular/core';
+import {Component, ChangeDetectionStrategy, input} from '@angular/core';
 
 interface Country {
   name: string;
@@ -41,6 +41,8 @@ const COUNTRIES: Country[] = [
   styles: []
 })
 export class RegularComponent {
+
+  readonly showTitle = input(true);
 
   heading = 'Regular Tables';
   subheading = 'Tables are the backbone of almost all web applications.';

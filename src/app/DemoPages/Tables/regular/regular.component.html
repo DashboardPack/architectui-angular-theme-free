@@ -1,3 +1,6 @@
+@if (showTitle()) {
+  <app-page-title [heading]="heading" [subheading]="subheading" [icon]="icon"></app-page-title>
+}
 <div class="card main-card mb-3">
   <div class="card-header">
     Basic
@@ -105,7 +108,7 @@
                 </div>
                 <div class="widget-content-left flex2">
                   <div class="widget-heading">Elliot Huber</div>
-                  <div class="widget-subheading opacity-7">Lorem ipsum dolor sic</div>
+                  <div class="widget-subheading opacity-7">Lorem ipsum dolor sit amet</div>
                 </div>
               </div>
             </div>
@@ -146,7 +149,7 @@
       </table>
     </div>
     <div class="d-block text-center card-footer">
-      <button class="me-2 btn-icon btn-icon-only btn btn-outline-danger">
+      <button class="me-2 btn-icon btn-icon-only btn btn-outline-danger" aria-label="Delete">
         <i class="pe-7s-trash btn-icon-wrapper"> </i>
       </button>
       <button class="btn-wide btn btn-success">Save</button>
