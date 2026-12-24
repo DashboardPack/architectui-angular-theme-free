@@ -16,6 +16,6 @@
 <ul>
   <li>The feature module of the page has to import <code>BaseChartDirective</code>, as <code>charts.module.ts</code> and <code>dashboards.module.ts</code> do.</li>
   <li>Typing the config with <code>ChartConfiguration&lt;'pie'&gt;</code> gives full type-safety per chart type.</li>
-  <li>After changing values inside <code>chartData</code>, call <code>update()</code> on the directive, or assign a new object.</li>
+  <li>After changing values inside <code>chartData</code>, call <code>update()</code> on the directive, or assign a new object. Changed options always need a new object.</li>
   <li>Live examples (line, bar, pie, bubble, dynamic and more) are on the <a routerLink="/charts/chartjs">Charts</a> page.</li>
 </ul>

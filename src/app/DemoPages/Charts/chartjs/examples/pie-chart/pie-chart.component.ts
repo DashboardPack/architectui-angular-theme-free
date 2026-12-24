@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ChartType, ChartConfiguration, ChartEvent, ActiveElement } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
 
 @Component({
   selector: 'app-pie-chart',
@@ -33,6 +34,8 @@ export class PieChartComponent {
   public pieChartType: ChartType = 'pie';
   public pieChartPlugins = [];
 
+  readonly chart = viewChild(BaseChartDirective);
+
   constructor() { }
 
 
@@ -50,24 +53,27 @@ export class PieChartComponent {
       'patrol', 'satisfied', 'academy', 'acceptance', 'ivory', 'aquarium', 'building', 'store', 'replace', 'language',
       'redeem', 'honest', 'intention', 'silk', 'opera', 'sleep', 'innocent', 'ignore', 'suite', 'applaud', 'funny'];
     const randomWord = () => words[Math.trunc(Math.random() * words.length)];
-    this.chartData.labels = Array.from({ length: 3 }, () => randomWord());
+    this.chartData.labels = Array.from({ length: this.chartData.labels!.length }, () => randomWord());
+    this.chart()?.update();
   }
 
   addSlice() {
     this.chartData.labels!.push('New Slice');
     this.chartData.datasets[0].data.push(400);
     (this.chartData.datasets[0].backgroundColor as string[]).push('rgba(196,79,244,0.3)');
+    this.chart()?.update();
   }
 
   removeSlice() {
     this.chartData.labels!.pop();
     this.chartData.datasets[0].data.pop();
     (this.chartData.datasets[0].backgroundColor as string[]).pop();
+    this.chart()?.update();
   }
 
   changeLegendPosition() {
-    if (this.pieChartOptions?.plugins?.legend) {
-      this.pieChartOptions.plugins.legend.position = this.pieChartOptions.plugins.legend.position === 'left' ? 'top' : 'left';
-    }
+    const position = this.pieChartOptions?.plugins?.legend?.position === 'left' ? 'top' : 'left';
+    // ng2-charts copies the options, so a new object is needed here; update() would not read the change.
+    this.pieChartOptions = { ...this.pieChartOptions, plugins: { legend: { position } } };
   }
 }

@@ -1,5 +1,6 @@
-import {Component, ChangeDetectionStrategy} from '@angular/core';
+import {Component, viewChild, ChangeDetectionStrategy} from '@angular/core';
 import {ChartConfiguration, ChartType, ChartEvent, ActiveElement} from 'chart.js';
+import {BaseChartDirective} from 'ng2-charts';
 
 @Component({
   selector: 'app-bar-chart',
@@ -43,6 +44,8 @@ export class BarChartComponent {
   public barChartType: ChartType = 'bar';
   public barChartPlugins = [];
 
+  readonly chart = viewChild(BaseChartDirective);
+
   constructor() {
   }
 
@@ -65,5 +68,6 @@ export class BarChartComponent {
       (Math.random() * 100),
       40];
     this.chartData.datasets[0].data = data;
+    this.chart()?.update();
   }
 }
