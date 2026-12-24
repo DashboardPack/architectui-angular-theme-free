@@ -121,6 +121,7 @@
     z-index: 50;
     left: 5% !important;
     top: 50% !important;
+    bottom: auto !important;
     width: 90% !important;
     transform: translateY(-50%) !important;
     min-width: 10px !important;
@@ -133,7 +134,7 @@
 
   .popover {
     max-width: initial;
-    .arrow {
+    .popover-arrow {
       display: none !important;
     }
   }
