@@ -16,13 +16,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bubble and scatter charts on the Charts page. Both examples were in the package, but no page showed them
 - Popover examples on the Tooltips & Popovers page
 - The login, register and forgot-password forms check their fields and show a message for every empty or wrong one. `onSubmit()` receives the form and stops when it is not valid
-- Unit tests for the code samples in `/docs`, the Charts page, the sidebar, the header menus, the table pages and the login, register and forgot-password forms
+- Unit tests for the code samples in `/docs`, the Charts page, the sidebar, the header menus, the focus ring, the table pages and the login, register and forgot-password forms
 
 ### Changed
 
 - **Angular 22.2 → 22.3** (core, cli, build, cdk, compiler-cli, …), Chart.js 4.6.3, angular-eslint 22.9, ESLint 10.17, typescript-eslint 8.77, jasmine-core 6.3
 - `PROJECT_DOCUMENTATION.md` and `SERVER-CONFIG.md` rewritten. The old versions described files and functions that are not in the template; the new code samples are compiled against it
-- Keyboard use: links of closed sidebar menus and the closed search field are skipped by the Tab key, focused links and buttons show a ring, the arrow keys move through dropdown menus, and buttons that show only an icon have a name for screen readers
+- Keyboard use:
+  - The Tab key skips the links of closed sidebar menus and the closed search field, and reaches the buttons of list rows that appear on hover
+  - Links, buttons, page numbers and carousel arrows show a ring when they get the focus from the keyboard. `$btn-focus-width` in `_variables.scss`, before 0, sets its width for buttons
+  - The arrow keys move through the entries of dropdown menus (`src/app/bootstrap-dropdown.ts`)
+  - Buttons that show only an icon have a name for screen readers
 - Node.js versions in the documentation corrected to what Angular 22 supports: `^22.22.3`, `^24.15.0` or `>=26`
 
 ### Fixed
@@ -37,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phones: the user name in the header menu was cut off, and menus and popovers that open upwards were stretched to the bottom of the screen
 - Login, register and forgot-password pages: on low screens the top of the card could not be reached
 - Arrow and Escape keys in an open dropdown menu caused an error in the browser console
+- Analytics Dashboard: the entries of the two row menus in the Tasks List could not be reached with the keyboard
 - Code samples in `/docs` with numbers or HTML showed stray `class="tok-…"` text
 - The arrows of the left and right dropdown examples pointed down
 - The Terms and Conditions link on the register page left the page and opened the dashboard
