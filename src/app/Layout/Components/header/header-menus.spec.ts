@@ -1,11 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { SharedModule } from '../../../shared.module';
 import { ThemeOptions } from '../../../theme-options';
+import { supportNgBootstrapMenus } from '../../../bootstrap-dropdown';
 import { MessagesBoxComponent } from './elements/messages-box/messages-box';
 import { NotificationsBoxComponent } from './elements/notifications-box/notifications-box';
 import { UserBoxComponent } from './elements/user-box/user-box.component';
 
 describe('Header menus', () => {
+  // Bootstrap's script is loaded like in the app (angular.json) and takes the arrow keys before ng-bootstrap.
+  beforeAll(() => {
+    expect(window.bootstrap).toBeDefined();
+    supportNgBootstrapMenus();
+  });
+
   for (const component of [MessagesBoxComponent, NotificationsBoxComponent, UserBoxComponent]) {
     it(`${component.name} opens and moves with the arrow keys`, async () => {
       TestBed.configureTestingModule({
@@ -30,12 +37,15 @@ describe('Header menus', () => {
       while (getComputedStyle(items[0]).visibility === 'hidden') {
         await new Promise(resolve => setTimeout(resolve));
       }
-      await press('ArrowDown');
-      expect(document.activeElement).toBe(items[0]);
-      await press('End');
-      expect(document.activeElement).toBe(items[items.length - 1]);
-      await press('Home');
-      expect(document.activeElement).toBe(items[0]);
+      const last = items.length - 1;
+      expect(last).toBeGreaterThan(1);
+      for (const [key, index] of [
+        ['ArrowDown', 0], ['ArrowDown', 1], ['ArrowDown', 2], ['ArrowUp', 1],
+        ['End', last], ['ArrowDown', last], ['ArrowUp', last - 1], ['Home', 0], ['ArrowUp', 0],
+      ] as const) {
+        await press(key);
+        expect(items.indexOf(document.activeElement!)).withContext(key).toBe(index);
+      }
     });
   }
 });

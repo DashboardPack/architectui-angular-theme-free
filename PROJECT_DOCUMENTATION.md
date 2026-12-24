@@ -26,6 +26,7 @@ src/
 │   ├── app.module.ts            # Root module: layout components, NgRx store
 │   ├── app-routing.module.ts    # All page routes, with their browser titles
 │   ├── page-title.strategy.ts   # Turns the route title into the browser title
+│   ├── bootstrap-dropdown.ts    # Lets the arrow keys work in the menus of ng-bootstrap
 │   ├── components.barrel.ts     # Exports the page components for the routing module
 │   ├── theme-options.ts         # Layout switches as signals
 │   ├── shared.module.ts         # Common modules and <app-page-title>
