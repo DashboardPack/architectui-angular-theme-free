@@ -17,7 +17,7 @@ export class AnalyticsComponent {
   faAngleUp = faAngleUp;
 
   heading = 'Analytics Dashboard';
-  subheading = 'This is an example dashboard created using build-in elements and components.';
+  subheading = 'This is an example dashboard created using built-in elements and components.';
   icon = 'pe-7s-plane icon-gradient bg-tempting-azure';
 
   slideConfig6 = {

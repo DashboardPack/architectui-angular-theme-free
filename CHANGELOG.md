@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Terms and Conditions link on the register page left the page and opened the dashboard
 - Chart Boxes page: the text on the colored boxes was dark gray and hardly readable, and the card titles were not bold
 - `ng generate component` creates the file and class names that the template uses (`my-page.component.ts`, `MyPageComponent`)
+- The buttons in the headers of the Revenue Trend and Tasks List cards stood below the title instead of on the right
+- Spelling mistakes in page descriptions and widget labels
 - Links and the clone address in the README
 - The Angular CLI usage-statistics ID of the maintainers is no longer in `angular.json`; statistics are switched off for the project
 

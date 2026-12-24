@@ -12,7 +12,7 @@ import { BaseChartDirective } from 'ng2-charts';
 export class ChartBoxes3Component {
 
   heading = 'Chart Boxes III';
-  subheading = 'Highly configurable boxes best used for showing numbers in an user friendly way.';
+  subheading = 'Highly configurable boxes best used for showing numbers in a user-friendly way.';
   icon = 'pe-7s-wallet icon-gradient bg-plum-plate';
 
   readonly chart = viewChild.required(BaseChartDirective);
