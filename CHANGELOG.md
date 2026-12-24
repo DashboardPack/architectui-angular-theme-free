@@ -25,9 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `.htaccess` in the build: direct links gave an error when the app was installed in the web root or in a folder with another name, and Apache answered 500 for every page when `mod_headers` was not enabled
 - Code samples in `/docs` with numbers or HTML showed stray `class="tok-…"` text
-- The dropdown example that opens to the left had its arrow pointing down
+- The arrows of the left and right dropdown examples pointed down
 - The Terms and Conditions link on the register page left the page and opened the dashboard
-- Card titles on the Chart Boxes page use the Bootstrap 5 class for bold text
+- Chart Boxes page: the text on the colored boxes was dark gray and hardly readable, and the card titles were not bold
+- `ng generate component` creates the file and class names that the template uses (`my-page.component.ts`, `MyPageComponent`)
 - Links and the clone address in the README
 - The Angular CLI usage-statistics ID of the maintainers is no longer in `angular.json`; statistics are switched off for the project
 
