@@ -15,6 +15,7 @@ npm run build               # Production build for the web root
 npm run build:prod          # Build with base-href /architectui-angular-free/
 npm test                    # Run unit tests via Karma (zoneless)
 npm run lint                # Run ESLint
+node scripts/check-demo.mjs # Check routes, menus, directives, button names and icons of the demo pages
 npx ng generate component <name> --module=<feature>  # New component (standalone: false by default)
 ```
 
