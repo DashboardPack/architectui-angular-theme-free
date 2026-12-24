@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-register-boxed',
@@ -11,8 +12,11 @@ export class RegisterBoxedComponent {
 
   constructor() { }
 
-  onSubmit() {
-    // Handle registration form submission
+  onSubmit(form: NgForm) {
+    if (form.invalid || form.value.password !== form.value.confirmPassword) {
+      return;
+    }
+    // Send form.value to your API.
   }
 
   onTermsClick() {

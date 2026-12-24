@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-login-boxed',
@@ -11,8 +12,11 @@ export class LoginBoxedComponent {
 
   constructor() { }
 
-  onSubmit() {
-    // Handle login form submission
+  onSubmit(form: NgForm) {
+    if (form.invalid) {
+      return;
+    }
+    // Send form.value to your API.
   }
 
   onForgotPassword() {
