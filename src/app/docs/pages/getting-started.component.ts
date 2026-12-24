@@ -19,5 +19,5 @@ npm run build:prod
 npm run build -- --base-href /admin/`;
   protected readonly quality = `npm test        # unit tests in Chrome with Karma
 npm run lint    # ESLint`;
-  protected readonly generate = `npx ng generate component DemoPages/Dashboards/my-dashboard --module=dashboards`;
+  protected readonly generate = `npx ng generate component DemoPages/Dashboards/my-dashboard --module=dashboards --skip-tests`;
 }

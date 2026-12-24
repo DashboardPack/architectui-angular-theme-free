@@ -23,10 +23,10 @@ ArchitectUI Angular is a professional admin dashboard template perfect for build
 
 - **Dashboard Analytics** - Interactive dashboard with charts and widgets
 - **UI Elements** - Buttons, cards, dropdowns, icons, timeline, and more
-- **Components** - Tabs, accordions, modals, pagination, progress bars, tooltips
+- **Components** - Tabs, accordions, modals, pagination, progress bars, tooltips, popovers
 - **Form Elements** - Complete form controls and layouts
 - **Data Tables** - Responsive table components
-- **Charts** - Line, bar, pie, doughnut, radar, polar area, and more chart types
+- **Charts** - Line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts
 - **User Pages** - Login, register, and password recovery pages
 - **Responsive Layout** - Header, sidebar, footer layout system
 - **In-App Documentation** - Lazy-loaded `/docs` section covering setup, structure, theming, state, components, charts, and tooling
@@ -166,7 +166,7 @@ Visit [DashboardPack.com](https://dashboardpack.com) for more premium admin dash
 
 See [CHANGELOG.md](CHANGELOG.md) for the full change history.
 
-The current release is 3.5.0 (December 2026): Angular 22.3, a lockfile, a browser title for every page, and fixes for the Apache file, the code samples in `/docs` and the documentation.
+The current release is 3.5.0 (December 2026): Angular 22.3, a lockfile, a browser title for every page, better keyboard use, and fixes for the sidebar on small screens, the chart examples, the login forms, the Apache file and the documentation.
 
 ## License
 

@@ -52,8 +52,10 @@ src/
 1. Generate the component. The Angular CLI adds it to the `declarations` of the module you name:
 
    ```bash
-   npx ng generate component DemoPages/Dashboards/my-dashboard --module=dashboards
+   npx ng generate component DemoPages/Dashboards/my-dashboard --module=dashboards --skip-tests
    ```
+
+   Without `--skip-tests` the CLI also writes a test. That test fails as soon as the page uses `<app-page-title>` or a chart, until you add `SharedModule` and `BaseChartDirective` to its `imports`.
 
 2. Export it in `src/app/components.barrel.ts`:
 

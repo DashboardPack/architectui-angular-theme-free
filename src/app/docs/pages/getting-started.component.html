@@ -39,7 +39,8 @@
 </p>
 <app-code-block lang="bash" [code]="generate"></app-code-block>
 <p>
-  <code>--module</code> adds the component to that feature module. Then export it in
+  <code>--module</code> adds the component to that feature module, <code>--skip-tests</code>
+  leaves out the test file, which would need the imports of that module too. Then export the component in
   <code>components.barrel.ts</code> and add a route in <code>app-routing.module.ts</code>.
   See <a routerLink="/docs/folder-structure">Folder Structure</a> for where things live.
 </p>
