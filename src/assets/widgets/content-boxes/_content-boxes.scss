@@ -29,14 +29,16 @@ $widget-spacer: $spacer;
   }
 
   // The header sets a fixed gray for these two; on colored boxes they follow the text color.
-  .widget-content-wrapper.text-white {
+  .widget-content-wrapper.text-white,
+  .widget-content-wrapper.text-dark {
     .widget-heading,
     .widget-subheading {
       color: inherit;
+      opacity: 1;
     }
 
     .widget-subheading {
-      opacity: .8;
+      opacity: .9;
     }
   }
 
