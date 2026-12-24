@@ -80,16 +80,18 @@ $widget-spacer: $spacer;
 
   .widget-content-right {
     &.widget-content-actions {
-      visibility: hidden;
+      // Not visibility: hidden, which would take the buttons away from the Tab key.
+      pointer-events: none;
       opacity: 0;
       transition: opacity .2s;
     }
   }
 
-  &:hover {
+  &:hover,
+  &:has(:focus-visible) {
     .widget-content-right {
       &.widget-content-actions {
-        visibility: visible;
+        pointer-events: auto;
         opacity: 1;
       }
     }

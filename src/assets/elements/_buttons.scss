@@ -39,7 +39,7 @@
 }
 
 .btn.btn-shadow {
-  &.active {
+  &.active:not(:focus-visible) {
     box-shadow: 0 0 0 0 transparent !important;
   }
 }
@@ -52,6 +52,20 @@ $link-hover-color: darken($link-color, 15%);
 .btn {
   position: relative;
   @include transition($btn-transition);
+}
+
+// Color of the focus ring for buttons without a color class, and for those whose own color is too light for a ring
+:where(.btn),
+.btn-secondary,
+.btn-outline-secondary,
+.btn-light,
+.btn-outline-light {
+  --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-rgb);
+}
+
+// The shadow utilities must not replace the focus ring
+.btn:focus-visible {
+  box-shadow: var(--#{$prefix}btn-focus-box-shadow) !important;
 }
 
 .btn-light {
