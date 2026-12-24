@@ -7,6 +7,9 @@ interface BootstrapGlobal {
   Tooltip: BootstrapTooltip;
   Popover: unknown;
   Modal: unknown;
+  Dropdown: {
+    getOrCreateInstance(button?: Element | null, config?: Record<string, unknown>): unknown;
+  };
 }
 
 declare global {

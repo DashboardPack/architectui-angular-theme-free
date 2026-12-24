@@ -1,9 +1,12 @@
 // General
 
+// No ring after a mouse click; keyboard users keep it.
 a,
 button,
 .btn {
-  outline: none !important;
+  &:focus:not(:focus-visible) {
+    outline: none !important;
+  }
 }
 
 .app-container {

@@ -1,7 +1,7 @@
 <div class="search-wrapper" [class.active]="isActive">
   <div class="input-holder">
-    <input type="text" placeholder="Type to search" class="search-input">
-    <button class="search-icon" (click)="isActive = true"><span></span></button>
+    <input type="text" placeholder="Type to search" class="search-input" aria-label="Search">
+    <button type="button" class="search-icon" aria-label="Open search" (click)="isActive = true"><span></span></button>
   </div>
-  <button class="btn-close" (click)="isActive = false"></button>
+  <button type="button" class="btn-close" aria-label="Close search" (click)="isActive = false"></button>
 </div>
