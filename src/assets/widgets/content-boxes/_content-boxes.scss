@@ -28,6 +28,18 @@ $widget-spacer: $spacer;
     }
   }
 
+  // The header sets a fixed gray for these two; on colored boxes they follow the text color.
+  .widget-content-wrapper.text-white {
+    .widget-heading,
+    .widget-subheading {
+      color: inherit;
+    }
+
+    .widget-subheading {
+      opacity: .8;
+    }
+  }
+
   .widget-content-right {
     margin-left: auto;
   }
