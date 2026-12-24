@@ -41,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Held back
 
 - TypeScript stays on 6.0.x: Angular 22 requires `>=6.0 <6.1`
-- `jasmine-core` stays on 6.x and `@types/jasmine` on 6: `karma-jasmine` 5.1 (latest) cannot load jasmine-core 7
+- `jasmine-core` and `@types/jasmine` stay on 6: Angular's Karma builder loads Jasmine as an ES module, which Jasmine 7 does not support. New Angular 22.3 projects start with 6.3 too
 
 ## [3.4.1] - 2026-11-16
 

@@ -25,7 +25,7 @@ export class ChangelogComponent {
         'Fixed .htaccess for installs in the web root or another folder, and on Apache servers without mod_headers',
         'Fixed stray text in the code samples of this documentation and gray text on colored boxes',
         'Removed unused packages and files; rewrote PROJECT_DOCUMENTATION.md and SERVER-CONFIG.md',
-        'Held back: TypeScript 6.0.x (Angular 22 requires <6.1) and jasmine-core 6 (karma-jasmine 5.1 cannot load 7)',
+        'Held back: TypeScript 6.0.x (Angular 22 requires <6.1) and jasmine-core 6 (Jasmine 7 does not support the way Angular loads it in Karma)',
       ],
     },
     {
