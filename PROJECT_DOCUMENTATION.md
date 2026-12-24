@@ -169,7 +169,7 @@ A group that opens and closes. The name (`reportsMenu`) is free; use the same na
 `SharedModule` exports `FormsModule` and `ReactiveFormsModule`, so every feature module can use both. A reactive form with Bootstrap validation styles:
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
@@ -178,14 +178,14 @@ import { FormBuilder, Validators } from '@angular/forms';
   standalone: false
 })
 export class UserFormComponent {
+  private formBuilder = inject(FormBuilder);
+
   submitted = false;
 
   form = this.formBuilder.nonNullable.group({
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]]
   });
-
-  constructor(private formBuilder: FormBuilder) {}
 
   onSubmit(): void {
     this.submitted = true;
