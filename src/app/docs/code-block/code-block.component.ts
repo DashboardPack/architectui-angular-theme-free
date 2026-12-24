@@ -56,10 +56,11 @@ function highlightTs(code: string): string {
         j++;
       }
       const segment = escapeHtml(code.slice(i, j))
-        .replace(/\b\d+(?:\.\d+)?\b/g, '<span class="tok-num">$&</span>')
+        // Keywords go first: `class` would also match inside the spans added by the other steps.
         .replace(TS_KEYWORDS, '<span class="tok-key">$&</span>')
         .replace(TS_TYPES, '<span class="tok-typ">$&</span>')
-        .replace(/@\w+/g, '<span class="tok-dec">$&</span>');
+        .replace(/@\w+/g, '<span class="tok-dec">$&</span>')
+        .replace(/\b\d+(?:\.\d+)?\b/g, '<span class="tok-num">$&</span>');
       out.push(segment);
       i = j;
     }
@@ -109,13 +110,17 @@ function highlightBash(code: string): string {
     .join('\n');
 }
 
+// One pass, so that no rule can match the spans added by another one.
+const HTML_TOKENS =
+  /(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([\w-]+)|(\s)([\w@:.\-*[\]()]+)(?==)|("[^"]*")/g;
+
 function highlightHtml(code: string): string {
-  return escapeHtml(code)
-    .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-cmt">$1</span>')
-    .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="tok-tag">$2</span>')
-    .replace(/(\s)([\w@:.\-*[\]()]+)(=)/g, '$1<span class="tok-attr">$2</span>$3')
-    .replace(/(&quot;[^&]*?&quot;)/g, '<span class="tok-str">$1</span>')
-    .replace(/=(&#39;[^&]*?&#39;)/g, '=<span class="tok-str">$1</span>');
+  return escapeHtml(code).replace(HTML_TOKENS, (match, comment, open, tag, space, attribute, value) => {
+    if (comment) return `<span class="tok-cmt">${comment}</span>`;
+    if (tag) return `${open}<span class="tok-tag">${tag}</span>`;
+    if (attribute) return `${space}<span class="tok-attr">${attribute}</span>`;
+    return value ? `<span class="tok-str">${value}</span>` : match;
+  });
 }
 
 function highlightCss(code: string): string {

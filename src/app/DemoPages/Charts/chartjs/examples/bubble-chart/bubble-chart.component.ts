@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ChartType, ChartConfiguration, ChartEvent, ActiveElement } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
 
 @Component({
   selector: 'app-bubble-chart',
@@ -50,6 +51,8 @@ export class BubbleChartComponent {
   public bubbleChartType: ChartType = 'bubble';
   public bubbleChartPlugins = [];
 
+  readonly chart = viewChild(BaseChartDirective);
+
   constructor() {
   }
 
@@ -76,5 +79,6 @@ export class BubbleChartComponent {
     const numberOfPoints = this.rand(5) + 5;
     const data = Array.apply(null, {length: numberOfPoints}).map(r => this.randomPoint(30));
     this.chartData.datasets[0].data = data;
+    this.chart()?.update();
   }
 }

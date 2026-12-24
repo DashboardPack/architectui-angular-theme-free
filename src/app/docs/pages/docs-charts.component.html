@@ -1,6 +1,6 @@
 <h1>Charts</h1>
 <p class="docs-lead">
-  Charts use Chart.js 4 through ng2-charts 10. The <code>baseChart</code> directive
+  Charts use Chart.js 4 through ng2-charts 11. The <code>baseChart</code> directive
   binds a typed data and options object to a <code>&lt;canvas&gt;</code>.
 </p>
 
@@ -14,8 +14,8 @@
 
 <h2>Notes</h2>
 <ul>
-  <li>Import <code>BaseChartDirective</code> (via the charts module) to use <code>baseChart</code>.</li>
+  <li>The feature module of the page has to import <code>BaseChartDirective</code>, as <code>charts.module.ts</code> and <code>dashboards.module.ts</code> do.</li>
   <li>Typing the config with <code>ChartConfiguration&lt;'pie'&gt;</code> gives full type-safety per chart type.</li>
-  <li>Mutating <code>chartData</code> and refreshing the directive updates the chart reactively.</li>
-  <li>Live examples (pie, bubble, dynamic, …) live at <code>/charts/chartjs</code>.</li>
+  <li>After changing values inside <code>chartData</code>, call <code>update()</code> on the directive, or assign a new object. Changed options always need a new object.</li>
+  <li>Live examples (line, bar, pie, bubble, dynamic and more) are on the <a routerLink="/charts/chartjs">Charts</a> page.</li>
 </ul>

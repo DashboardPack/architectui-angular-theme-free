@@ -9,12 +9,14 @@ ArchitectUI Angular is an admin dashboard template built with Angular 22 (zonele
 ## Common Commands
 
 ```bash
-ng serve                    # Start dev server at http://localhost:4200
-ng build                    # Build for production
+npm ci                      # Install from the lockfile (Node ^22.22.3, ^24.15.0 or >=26)
+npm start                   # Start dev server at http://localhost:4200
+npm run build               # Production build for the web root
 npm run build:prod          # Build with base-href /architectui-angular-free/
-ng test                     # Run unit tests via Karma (zoneless)
-ng lint                     # Run ESLint
-ng generate component <name> # Generate new component (uses standalone: false by default)
+npm test                    # Run unit tests via Karma (zoneless)
+npm run lint                # Run ESLint
+node scripts/check-demo.mjs # Check routes, menus, directives, button names and icons of the demo pages
+npx ng generate component <name> --module=<feature>  # New component (standalone: false by default)
 ```
 
 ## Architecture
@@ -41,7 +43,7 @@ Two layout components in `src/app/Layout/`:
 - `BaseLayoutComponent` - Main app layout with header, sidebar, footer (used for dashboard routes)
 - `PagesLayoutComponent` - Minimal layout for auth pages (no sidebar/header)
 
-Routes use these layouts as parent components in `app-routing.module.ts`.
+Routes use these layouts as parent components in `app-routing.module.ts`. Each route has a `title`; `page-title.strategy.ts` turns it into the browser title.
 
 ### State Management
 
@@ -58,8 +60,8 @@ NgRx store manages theme configuration:
 
 ### Styling
 
-- SCSS with Bootstrap 5 customizations in `src/assets/components/bootstrap5/`
-- Global styles in `src/styles.scss` and `src/assets/base.scss`
+- Bootstrap 5 is loaded from npm in `src/assets/base.scss`; the template's variables are in `src/assets/themes/blue-alt/_variables.scss`
+- Global styles in `src/styles.scss`
 - Bootstrap JS bundle loaded via angular.json scripts array
 
 ## Key Technical Notes

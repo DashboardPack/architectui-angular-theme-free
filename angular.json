@@ -8,7 +8,8 @@
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss",
-          "standalone": false
+          "standalone": false,
+          "type": "component"
         }
       },
       "root": "",
@@ -128,7 +129,9 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ]
           }
         },
         "lint": {
@@ -144,6 +147,6 @@
     }
   },
   "cli": {
-    "analytics": "f00a9a31-75ea-4744-8259-b224c8e3a0b4"
+    "analytics": false
   }
 }

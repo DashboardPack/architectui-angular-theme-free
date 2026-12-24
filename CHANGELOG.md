@@ -5,6 +5,66 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-12-24
+
+### Angular 22.3, a lockfile, page titles, repaired examples and corrected documentation
+
+### Added
+
+- `package-lock.json`: `npm ci` now installs exactly the versions this release was tested with
+- Every page has its own browser title (`title` in the routes, `src/app/page-title.strategy.ts`); before, all pages had the same one
+- Bubble and scatter charts on the Charts page. Both examples were in the package, but no page showed them
+- Popover examples on the Tooltips & Popovers page
+- The login, register and forgot-password forms check their fields and show a message for every empty or wrong one. `onSubmit()` receives the form and stops when it is not valid
+- Unit tests for the code samples in `/docs`, the Charts page, the sidebar, the header menus, the focus ring, the table pages and the login, register and forgot-password forms
+
+### Changed
+
+- **Angular 22.2 → 22.3** (core, cli, build, cdk, compiler-cli, …), Chart.js 4.6.3, angular-eslint 22.9, ESLint 10.17, typescript-eslint 8.77, jasmine-core 6.3
+- `PROJECT_DOCUMENTATION.md` and `SERVER-CONFIG.md` rewritten. The old versions described files and functions that are not in the template; the new code samples are compiled against it
+- Keyboard use:
+  - The Tab key skips the links of closed sidebar menus and the closed search field, and reaches the buttons of list rows that appear on hover
+  - Links, buttons, page numbers and carousel arrows show a ring when they get the focus from the keyboard. `$btn-focus-width` in `_variables.scss`, before 0, sets its width for buttons
+  - The arrow keys move through the entries of dropdown menus (`src/app/bootstrap-dropdown.ts`)
+  - Buttons that show only an icon have a name for screen readers
+- Node.js versions in the documentation corrected to what Angular 22 supports: `^22.22.3`, `^24.15.0` or `>=26`
+
+### Fixed
+
+- `.htaccess` in the build: direct links gave an error when the app was installed in the web root or in a folder with another name, and Apache answered 500 for every page when `mod_headers` was not enabled
+- Below 1200 px the sidebar stayed open over the new page after every click on a menu link
+- Charts page: eight of the eleven buttons changed the data without redrawing the chart
+- Ten icons without a picture on the Analytics Dashboard and List Groups pages, which used icon fonts that are not part of the template
+- Cards page: white text on white in the header and footer of the blue card
+- Regular Tables page: the page heading was missing
+- Form Layouts page: the two select fields had no options, and two checkboxes had no label
+- Phones: the user name in the header menu was cut off, and menus and popovers that open upwards were stretched to the bottom of the screen
+- Login, register and forgot-password pages: on low screens the top of the card could not be reached
+- Arrow and Escape keys in an open dropdown menu caused an error in the browser console
+- Analytics Dashboard: the entries of the two row menus in the Tasks List could not be reached with the keyboard
+- Code samples in `/docs` with numbers or HTML showed stray `class="tok-…"` text
+- The arrows of the left and right dropdown examples pointed down
+- The Terms and Conditions link on the register page left the page and opened the dashboard
+- Chart Boxes page: the text on the three colored boxes was hardly readable. Two boxes have darker gradients now, the green one has dark text. The card titles are bold
+- `ng generate component` creates the file and class names that the template uses (`my-page.component.ts`, `MyPageComponent`)
+- The buttons in the headers of the Revenue Trend and Tasks List cards stood below the title instead of on the right
+- Spelling mistakes in page descriptions, widget labels and sample text
+- The Icons page announced a set of country flag icons that is not part of the template
+- Links and the clone address in the README
+- The Angular CLI usage-statistics ID of the maintainers is no longer in `angular.json`; statistics are switched off for the project
+
+### Removed
+
+- Packages the template does not use: `@ngx-loading-bar/core`, `@ngx-loading-bar/router`, `chartjs-plugin-annotation`, `chartjs-plugin-datalabels`, `lodash-es`, `ts-node`, and the direct `sass` entry (`@angular/build` brings its own). Install them yourself if your own code imports them
+- The npm `overrides`, which are no longer needed
+- Unused files: the second `.htaccess` in the project root (the build uses `src/.htaccess`), `src/tslint.json`, `src/test.ts`, `src/tsconfig.app.json`, `src/tsconfig.spec.json`
+- The unused placeholder component `LogoComponent` (`<app-logo>`) and settings for the removed data-labels plugin in the dashboard
+
+### Held back
+
+- TypeScript stays on 6.0.x: Angular 22 requires `>=6.0 <6.1`
+- `jasmine-core` and `@types/jasmine` stay on 6: Angular's Karma builder loads Jasmine as an ES module, which Jasmine 7 does not support. New Angular 22.3 projects start with 6.3 too
+
 ## [3.4.1] - 2026-11-16
 
 ### Dependency refresh and Bootstrap 5.3.9

@@ -57,12 +57,12 @@
     <div>
       <form class="mt -3">
           <div class="position-relative form-check form-check-inline">
-               <input type="checkbox" class="form-check-input"> Some input
-              <label class="form-label form-check-label"></label>
+              <input type="checkbox" id="inlineCheck1" class="form-check-input">
+              <label for="inlineCheck1" class="form-label form-check-label">Some input</label>
           </div>
           <div class="position-relative form-check form-check-inline">
-              <input type="checkbox" class="form-check-input"> Some other input
-              <label class="form-label form-check-label"></label>
+              <input type="checkbox" id="inlineCheck2" class="form-check-input">
+              <label for="inlineCheck2" class="form-label form-check-label">Some other input</label>
           </div>
       </form>
       <div class="divider"></div>
@@ -100,13 +100,25 @@
       <div class="position-relative row mb-3">
         <label for="exampleSelect" class="form-label col-sm-2 col-form-label">Select</label>
         <div class="col-sm-10">
-          <select name="select" id="exampleSelect" class="form-control"></select>
+          <select name="select" id="exampleSelect" class="form-select">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
         </div>
       </div>
       <div class="position-relative row mb-3">
         <label for="exampleSelectMulti" class="form-label col-sm-2 col-form-label">Select Multiple</label>
         <div class="col-sm-10">
-          <select multiple="multiple" name="selectMulti" id="exampleSelectMulti" class="form-control"></select>
+          <select multiple="multiple" name="selectMulti" id="exampleSelectMulti" class="form-select">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
         </div>
       </div>
       <div class="position-relative row mb-3">
@@ -118,7 +130,7 @@
       <div class="position-relative row mb-3">
         <label for="exampleFile" class="form-label col-sm-2 col-form-label">File</label>
         <div class="col-sm-10">
-          <input name="file" id="exampleFile" type="file" class="">
+          <input name="file" id="exampleFile" type="file" class="form-control">
           <small class="form-text text-muted">This is some placeholder block-level help text for the above
             input. It's a bit lighter and easily wraps to a new line.
           </small>

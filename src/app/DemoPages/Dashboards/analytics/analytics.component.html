@@ -3,7 +3,7 @@
 <div class="mb-3 card">
   <div class="card-header-tab card-header">
     <div class="card-header-title font-size-lg text-capitalize fw-normal">
-      <i class="header-icon lnr-charts icon-gradient bg-happy-green"> </i>
+      <i class="header-icon pe-7s-graph3 icon-gradient bg-happy-green"> </i>
       Portfolio Performance
     </div>
   </div>
@@ -33,7 +33,7 @@
           <div class="icon-wrapper-bg opacity-9 bg-danger"></div>
           <i class="pe-7s-portfolio text-white"></i></div>
         <div class="widget-chart-content">
-          <div class="widget-subheading">Invested Dividents</div>
+          <div class="widget-subheading">Invested Dividends</div>
           <div class="widget-numbers"><span>9M</span></div>
           <div class="widget-description opacity-8 ">
             Grow Rate:
@@ -68,7 +68,7 @@
   <div class="text-center d-block p-3 card-footer">
     <button class="btn-pill btn-shadow btn-wide fsize-1 btn btn-primary btn-lg">
                   <span class="me-2 opacity-7">
-                      <i class="icon icon-anim-pulse ion-ios-analytics-outline"></i>
+                      <i class="icon icon-anim-pulse pe-7s-graph2"></i>
                   </span>
       <span class="me-1">View Complete Report</span>
     </button>
@@ -270,7 +270,7 @@
     <div class="mb-3 card">
       <div class="card-header-tab card-header">
         <div class="card-header-title font-size-lg text-capitalize fw-normal">
-          <i class="header-icon lnr-cloud-download icon-gradient bg-happy-itmeo"> </i>
+          <i class="header-icon pe-7s-cloud-download icon-gradient bg-happy-itmeo"> </i>
           Technical Support
         </div>
       </div>
@@ -346,7 +346,7 @@
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-header-tab card-header">
         <div class="card-header-title font-size-lg text-capitalize fw-normal">
-          <i class="header-icon lnr-lighter icon-gradient bg-amy-crisp"> </i>
+          <i class="header-icon pe-7s-light icon-gradient bg-amy-crisp"> </i>
           Timeline Example
         </div>
       </div>
@@ -476,20 +476,20 @@
 <div class="row">
   <div class="col-sm-12 col-lg-6">
     <div class="card-hover-shadow-2x mb-3 card">
-      <div class="card-header-tab card-header">
+      <div class="card-header-tab card-header d-sm-flex align-items-center">
         <div class="card-header-title font-size-lg text-capitalize fw-normal"><i
-          class="header-icon lnr-database icon-gradient bg-malibu-beach"> </i>Tasks List
+          class="header-icon pe-7s-server icon-gradient bg-malibu-beach"> </i>Tasks List
         </div>
-        <div class="btn-actions-pane-right text-capitalize actions-icon-btn" ngbDropdown>
-          <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+        <div class="btn-actions-pane-right ms-auto text-capitalize actions-icon-btn" ngbDropdown>
+          <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle aria-label="Options">
             <fa-icon [icon]="faTh"></fa-icon>
           </button>
           <div ngbDropdownMenu>
-            <button type="button" tabindex="0" class="dropdown-item"><i
-              class="dropdown-icon lnr-inbox"> </i><span>Menus</span></button>
-            <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-file-empty"> </i><span>Settings</span>
+            <button ngbDropdownItem type="button" tabindex="0" class="dropdown-item"><i
+              class="dropdown-icon pe-7s-menu"> </i><span>Menus</span></button>
+            <button ngbDropdownItem type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon pe-7s-settings"> </i><span>Settings</span>
             </button>
-            <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-book"> </i><span>Actions</span>
+            <button ngbDropdownItem type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon pe-7s-notebook"> </i><span>Actions</span>
             </button>
             <div tabindex="-1" class="dropdown-divider"></div>
             <div class="p-1 text-end">
@@ -521,10 +521,10 @@
                     </div>
                   </div>
                   <div class="widget-content-right widget-content-actions">
-                    <button class="border-0 btn-transition btn btn-outline-success">
+                    <button class="border-0 btn-transition btn btn-outline-success" aria-label="Mark as done">
                       <fa-icon [icon]="faCheck"></fa-icon>
                     </button>
-                    <button class="border-0 btn-transition btn btn-outline-danger">
+                    <button class="border-0 btn-transition btn btn-outline-danger" aria-label="Delete">
                       <fa-icon [icon]="faTrash"></fa-icon>
                     </button>
                   </div>
@@ -551,39 +551,27 @@
                   </div>
                   <div class="widget-content-right widget-content-actions">
                     <div class="d-inline-block" ngbDropdown placement="bottom-right">
-                      <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+                      <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle aria-label="Options">
                         <i class="pe-7s-menu btn-icon-wrapper"></i>
                       </button>
                       <div ngbDropdownMenu>
-                        <ul class="nav flex-column">
-                          <li class="nav-item-header nav-item">Activity</li>
-                          <li class="nav-item">
-                            <a [routerLink]="" class="nav-link">Chat
-                              <div class="ms-auto badge rounded-pill bg-info">8</div>
-                            </a>
-                          </li>
-                          <li class="nav-item">
-                            <a [routerLink]="" class="nav-link">Recover Password</a>
-                          </li>
-                          <li class="nav-item-header nav-item">My Account</li>
-                          <li class="nav-item">
-                            <a [routerLink]="" class="nav-link">Settings
-                              <div class="ms-auto badge bg-success">New</div>
-                            </a>
-                          </li>
-                          <li class="nav-item">
-                            <a [routerLink]="" class="nav-link">Messages
-                              <div class="ms-auto badge bg-warning">512</div>
-                            </a>
-                          </li>
-                          <li class="nav-item">
-                            <a [routerLink]="" class="nav-link">Logs</a>
-                          </li>
-                          <li class="nav-item-divider nav-item"></li>
-                          <li class="nav-item-btn nav-item">
-                            <button class="btn-wide btn-shadow btn btn-danger btn-sm">Cancel</button>
-                          </li>
-                        </ul>
+                        <h6 class="dropdown-header">Activity</h6>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Chat
+                          <span class="ms-auto badge rounded-pill bg-info">8</span>
+                        </button>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Recover Password</button>
+                        <h6 class="dropdown-header">My Account</h6>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Settings
+                          <span class="ms-auto badge bg-success">New</span>
+                        </button>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Messages
+                          <span class="ms-auto badge bg-warning">512</span>
+                        </button>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Logs</button>
+                        <div class="dropdown-divider"></div>
+                        <div class="p-1 text-center">
+                          <button type="button" class="btn-wide btn-shadow btn btn-danger btn-sm">Cancel</button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -605,7 +593,7 @@
                     <div class="widget-subheading">This task has show on hover actions!</div>
                   </div>
                   <div class="widget-content-right widget-content-actions">
-                    <button class="border-0 btn-transition btn btn-outline-success">
+                    <button class="border-0 btn-transition btn btn-outline-success" aria-label="Mark as done">
                       <fa-icon [icon]="faCheck"></fa-icon>
                     </button>
                   </div>
@@ -635,10 +623,10 @@
                     <div class="widget-subheading">A short description for this todo item</div>
                   </div>
                   <div class="widget-content-right widget-content-actions">
-                    <button class="border-0 btn-transition btn btn-outline-success">
+                    <button class="border-0 btn-transition btn btn-outline-success" aria-label="Mark as done">
                       <fa-icon [icon]="faCheck"></fa-icon>
                     </button>
-                    <button class="border-0 btn-transition btn btn-outline-danger">
+                    <button class="border-0 btn-transition btn btn-outline-danger" aria-label="Delete">
                       <fa-icon [icon]="faTrash"></fa-icon>
                     </button>
                   </div>
@@ -662,10 +650,10 @@
                     <div class="widget-subheading"><i>Written by Bob</i></div>
                   </div>
                   <div class="widget-content-right widget-content-actions">
-                    <button class="border-0 btn-transition btn btn-outline-success">
+                    <button class="border-0 btn-transition btn btn-outline-success" aria-label="Mark as done">
                       <fa-icon [icon]="faCheck"></fa-icon>
                     </button>
-                    <button class="border-0 btn-transition btn btn-outline-danger">
+                    <button class="border-0 btn-transition btn btn-outline-danger" aria-label="Delete">
                       <fa-icon [icon]="faTrash"></fa-icon>
                     </button>
                   </div>
@@ -692,29 +680,27 @@
                   </div>
                   <div class="widget-content-right widget-content-actions">
                     <div class="d-inline-block" ngbDropdown placement="bottom-right">
-                      <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+                      <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle aria-label="Options">
                         <i class="pe-7s-menu btn-icon-wrapper"></i>
                       </button>
                       <div ngbDropdownMenu>
-                        <ul class="nav flex-column">
-                          <li class="nav-item-header nav-item">Activity</li>
-                          <li class="nav-item"><a [routerLink]="" class="nav-link">Chat
-                            <div class="ms-auto badge rounded-pill bg-info">8</div>
-                          </a></li>
-                          <li class="nav-item"><a [routerLink]="" class="nav-link">Recover Password</a></li>
-                          <li class="nav-item-header nav-item">My Account</li>
-                          <li class="nav-item"><a [routerLink]="" class="nav-link">Settings
-                            <div class="ms-auto badge bg-success">New</div>
-                          </a></li>
-                          <li class="nav-item"><a [routerLink]="" class="nav-link">Messages
-                            <div class="ms-auto badge bg-warning">512</div>
-                          </a></li>
-                          <li class="nav-item"><a [routerLink]="" class="nav-link">Logs</a></li>
-                          <li class="nav-item-divider nav-item"></li>
-                          <li class="nav-item-btn nav-item">
-                            <button class="btn-wide btn-shadow btn btn-danger btn-sm">Cancel</button>
-                          </li>
-                        </ul>
+                        <h6 class="dropdown-header">Activity</h6>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Chat
+                          <span class="ms-auto badge rounded-pill bg-info">8</span>
+                        </button>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Recover Password</button>
+                        <h6 class="dropdown-header">My Account</h6>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Settings
+                          <span class="ms-auto badge bg-success">New</span>
+                        </button>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Messages
+                          <span class="ms-auto badge bg-warning">512</span>
+                        </button>
+                        <button ngbDropdownItem type="button" class="dropdown-item d-flex align-items-center">Logs</button>
+                        <div class="dropdown-divider"></div>
+                        <div class="p-1 text-center">
+                          <button type="button" class="btn-wide btn-shadow btn btn-danger btn-sm">Cancel</button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -736,7 +722,7 @@
                     <div class="widget-subheading">This task has show on hover actions!</div>
                   </div>
                   <div class="widget-content-right widget-content-actions">
-                    <button class="border-0 btn-transition btn btn-outline-success">
+                    <button class="border-0 btn-transition btn btn-outline-success" aria-label="Mark as done">
                       <fa-icon [icon]="faCheck"></fa-icon>
                     </button>
                   </div>
@@ -764,10 +750,10 @@
                     <div class="badge bg-warning me-2">69</div>
                   </div>
                   <div class="widget-content-right">
-                    <button class="border-0 btn-transition btn btn-outline-success">
+                    <button class="border-0 btn-transition btn btn-outline-success" aria-label="Mark as done">
                       <fa-icon [icon]="faCheck"></fa-icon>
                     </button>
-                    <button class="border-0 btn-transition btn btn-outline-danger">
+                    <button class="border-0 btn-transition btn btn-outline-danger" aria-label="Delete">
                       <fa-icon [icon]="faTrash"></fa-icon>
                     </button>
                   </div>

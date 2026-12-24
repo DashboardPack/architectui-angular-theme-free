@@ -1,9 +1,26 @@
 // General
 
+// No ring after a mouse click; keyboard users keep it.
 a,
 button,
 .btn {
-  outline: none !important;
+  &:focus:not(:focus-visible) {
+    outline: none !important;
+  }
+}
+
+.accordion-button,
+.page-link {
+  &:focus:not(:focus-visible) {
+    box-shadow: none;
+  }
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  &:focus-visible {
+    box-shadow: inset 0 0 0 .2rem $white, inset 0 0 0 .3rem rgba($black, .5);
+  }
 }
 
 .app-container {

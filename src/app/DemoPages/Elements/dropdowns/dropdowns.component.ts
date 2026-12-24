@@ -9,7 +9,7 @@ import {Component, ChangeDetectionStrategy} from '@angular/core';
 export class DropdownsComponent {
 
   heading = 'Dropdowns';
-  subheading = 'Multiple styles, actions and effects are available for the ArchutectUI dropdown buttons.';
+  subheading = 'Multiple styles, actions and effects are available for the ArchitectUI dropdown buttons.';
   icon = 'pe-7s-umbrella icon-gradient bg-sunny-morning';
 
   constructor() {

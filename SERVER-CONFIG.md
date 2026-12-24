@@ -1,83 +1,69 @@
-# Server Configuration for ArchitectUI Angular
+# Server configuration
 
-This guide provides multiple solutions for handling Angular routing on different server setups.
+ArchitectUI Angular is a single-page app. An address such as `/dashboards/analytics` exists only inside the app, so a web server that looks for a file with that name answers 404 when somebody opens the address directly or reloads the page. The server has to answer every unknown address with `index.html`.
 
-## The Problem
-When accessing URLs like `/architectui-angular-free/dashboards/analytics` directly or refreshing the page, you get a 404 error because the server looks for physical files that don't exist. Angular's client-side routing only works after `index.html` is loaded.
+All examples use the subfolder `/architectui-angular-free/`. Replace it with your own folder.
 
-## Solutions by Server Type
+## 1. Build for the right address
 
-### 1. Apache Server (.htaccess) - RECOMMENDED
+| Where the app lives | Command |
+|---------------------|---------|
+| Web root, `https://example.com/` | `npm run build` |
+| The demo folder, `https://example.com/architectui-angular-free/` | `npm run build:prod` |
+| Any other folder, `https://example.com/admin/` | `npm run build -- --base-href /admin/` |
 
-The build includes an `.htaccess` file with multiple fallback methods. Ensure your Apache server has:
+Upload everything inside `dist/architectui-angular-free/browser/`, including the hidden file `.htaccess` if you use Apache.
 
-- `mod_rewrite` enabled
-- `AllowOverride All` in your virtual host or directory configuration
+## 2. Configure the server
 
-**Virtual Host Configuration:**
+### Apache
+
+The build already contains an `.htaccess` file (source: `src/.htaccess`). It works in the web root and in any subfolder. The server needs `mod_rewrite` and permission to read the file:
+
 ```apache
-<VirtualHost *:80>
-    ServerName your-domain.com
-    DocumentRoot /var/www/html
-    
-    <Directory "/var/www/html/architectui-angular-free">
-        AllowOverride All
-        Options -MultiViews
-    </Directory>
-</VirtualHost>
+<Directory "/var/www/html/architectui-angular-free">
+    AllowOverride All
+    Require all granted
+</Directory>
 ```
 
-### 2. Nginx Server
-
-Add this to your nginx configuration:
+### Nginx
 
 ```nginx
 server {
     listen 80;
-    server_name your-domain.com;
+    server_name example.com;
     root /var/www/html;
     index index.html;
 
-    # Handle Angular app in subdirectory
     location /architectui-angular-free/ {
-        alias /var/www/html/architectui-angular-free/;
         try_files $uri $uri/ /architectui-angular-free/index.html;
     }
 }
 ```
 
-### 3. PHP Server Fallback
+For the web root use `location / { try_files $uri $uri/ /index.html; }`.
 
-If `.htaccess` doesn't work, set up a custom 404 page:
-
-1. Configure your server to use `404.php` as the error page
-2. The included `404.php` file will serve `index.html` for all missing routes
-
-**For cPanel/shared hosting:**
-- Upload `404.php` to your directory
-- In cPanel Error Pages, set 404 to redirect to `/architectui-angular-free/404.php`
-
-### 4. Node.js/Express Server
+### Node.js with Express 4 or 5
 
 ```javascript
 const express = require('express');
 const path = require('path');
+
 const app = express();
+const folder = path.join(__dirname, 'architectui-angular-free');
 
-// Serve static files
-app.use('/architectui-angular-free', express.static(path.join(__dirname, 'architectui-angular-free')));
-
-// Handle Angular routing
-app.get('/architectui-angular-free/*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'architectui-angular-free/index.html'));
+app.use('/architectui-angular-free', express.static(folder));
+app.use('/architectui-angular-free', (req, res) => {
+  res.sendFile(path.join(folder, 'index.html'));
 });
 
 app.listen(3000);
 ```
 
-### 5. IIS Server (web.config)
+### IIS
 
-Create a `web.config` file:
+Install the URL Rewrite module and put this `web.config` next to `index.html`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -99,46 +85,12 @@ Create a `web.config` file:
 </configuration>
 ```
 
-## Testing Your Configuration
+## 3. Test it
 
-1. Upload all files from `dist/architectui-angular-free/browser/` to your server
-2. Access your app at `https://your-domain.com/architectui-angular-free/`
-3. Try direct URLs:
-   - `https://your-domain.com/architectui-angular-free/dashboards/analytics`
-   - `https://your-domain.com/architectui-angular-free/elements/buttons-standard`
-4. Refresh the page on any route to ensure it works
+Open `/architectui-angular-free/dashboards/analytics` directly and reload the page. Both must show the dashboard.
 
 ## Troubleshooting
 
-### Still Getting 404?
-
-1. **Check if mod_rewrite is enabled** (Apache):
-   ```bash
-   apache2ctl -M | grep rewrite
-   ```
-
-2. **Verify AllowOverride** (Apache):
-   Your virtual host needs `AllowOverride All`
-
-3. **Check server logs** for specific error messages
-
-4. **Test with PHP fallback**:
-   Configure `404.php` as your error page
-
-5. **Verify base href**:
-   Ensure `index.html` has `<base href="/architectui-angular-free/">`
-
-### Common Issues
-
-- **Permission errors**: Ensure `.htaccess` has proper permissions (644)
-- **Server doesn't support .htaccess**: Use PHP fallback or server-specific config
-- **Wrong base path**: Verify base href matches your deployment path
-- **Missing files**: Ensure all files from `browser/` folder are uploaded
-
-## Contact Support
-
-If you're still having issues, provide:
-1. Server type (Apache, Nginx, shared hosting, etc.)
-2. Error logs
-3. Your exact deployment URL
-4. Server configuration (if accessible)
+- **The page is blank and the browser console shows 404 for the `.js` files.** The base address is wrong. Check `<base href="...">` in the uploaded `index.html` and build again with the right `--base-href`.
+- **The start page works, a reload on another page gives 404.** The rewrite is not active. On Apache check `apache2ctl -M | grep rewrite` and `AllowOverride All`; also check that `.htaccess` was uploaded.
+- **Apache answers 500.** Look at the Apache error log; it names the line it does not accept.

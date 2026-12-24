@@ -49,23 +49,23 @@ We use GitHub issues to track public bugs. Report a bug by [opening a new issue]
 
 ```bash
 # Clone your fork
-git clone https://github.com/your-username/architectui-angular-free.git
-cd architectui-angular-free
+git clone https://github.com/your-username/architectui-angular-theme-free.git
+cd architectui-angular-theme-free
 
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
-ng serve
+npm start
 
 # Run tests
-ng test
+npm test
 
 # Run linting
-ng lint
+npm run lint
 
 # Build for production (production is the default configuration)
-ng build
+npm run build
 ```
 
 ## Code Style
@@ -82,4 +82,4 @@ By contributing, you agree that your contributions will be licensed under its MI
 
 ## References
 
-This document was adapted from the open-source contribution guidelines for [Facebook's Draft](https://github.com/facebook/draft-js/blob/master/CONTRIBUTING.md)
+This document was adapted from the open-source contribution guidelines for [Facebook's Draft](https://github.com/facebookarchive/draft-js/blob/main/CONTRIBUTING.md)

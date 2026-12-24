@@ -16,6 +16,23 @@ interface Release {
 export class ChangelogComponent {
   protected readonly releases: Release[] = [
     {
+      version: '3.5.0',
+      date: '2026-12-24',
+      summary: 'Angular 22.3, a lockfile, page titles, repaired examples and corrected documentation.',
+      changes: [
+        'Angular 22.3, Chart.js 4.6.3, ESLint 10.17; a package-lock.json now ships with the template',
+        'Every page has its own browser title',
+        'Fixed .htaccess for installs in the web root or another folder, and on Apache servers without mod_headers',
+        'Fixed the sidebar, which stayed open over the new page after a click on small screens',
+        'Fixed chart buttons that did not redraw the chart, missing icons, empty select fields and unreadable text on colored cards and boxes',
+        'Added bubble and scatter charts, popover examples, and messages for empty or wrong fields on the login, register and forgot-password pages',
+        'Improved keyboard use of the sidebar, the header and dropdown menus',
+        'Fixed stray text in the code samples of this documentation',
+        'Removed unused packages and files; rewrote PROJECT_DOCUMENTATION.md and SERVER-CONFIG.md',
+        'Held back: TypeScript 6.0.x (Angular 22 requires <6.1) and jasmine-core 6 (Jasmine 7 does not support the way Angular loads it in Karma)',
+      ],
+    },
+    {
       version: '3.4.1',
       date: '2026-11-16',
       summary: 'Dependency refresh and Bootstrap 5.3.9.',

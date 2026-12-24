@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-forgot-password-boxed',
@@ -11,8 +12,11 @@ export class ForgotPasswordBoxedComponent {
 
   constructor() { }
 
-  onSubmit() {
-    // Handle password recovery form submission
+  onSubmit(form: NgForm) {
+    if (form.invalid) {
+      return;
+    }
+    // Send form.value to your API.
   }
 
 }

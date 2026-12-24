@@ -11,6 +11,7 @@ export class FolderStructureComponent {
 ├── app/
 │   ├── app.module.ts            # Root module (layout + NgRx store setup)
 │   ├── app-routing.module.ts    # Top-level routes (BaseLayout / PagesLayout / docs)
+│   ├── page-title.strategy.ts   # Browser title from the route title
 │   ├── components.barrel.ts     # Re-exports page components for the router
 │   ├── theme-options.ts         # Shared UI state (signals)
 │   ├── *.module.ts              # Feature modules: dashboards, elements,

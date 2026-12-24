@@ -122,6 +122,7 @@ export class LineChartComponent {
       data.push(num);
     });
     this.chartData.labels!.push(`Label ${this.chartData.labels!.length}`);
+    this.chart()?.update();
   }
 
   public changeColor() {
@@ -129,12 +130,14 @@ export class LineChartComponent {
     if (this.chartData.datasets[2]) {
       this.chartData.datasets[2].borderColor = 'green';
       this.chartData.datasets[2].backgroundColor = `rgba(0, 255, 0, 0.3)`;
+      this.chart()?.update();
     }
   }
 
   public changeLabel() {
     if (this.chartData.labels) {
       this.chartData.labels[2] = 'Updated Label';
+      this.chart()?.update();
     }
   }
 }

@@ -6,7 +6,27 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 0.5rem;
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+  max-height: 400px;
+  overflow: hidden auto;
+
+  // Title and last entry stay in view when a long list scrolls.
+  .dropdown-header,
+  & > .dropdown-item:last-child {
+    position: sticky;
+    z-index: 1;
+  }
+
+  .dropdown-header {
+    top: 0;
+  }
+
+  & > .dropdown-item:last-child {
+    bottom: 0;
+
+    &:not(:hover, :active) {
+      background-color: $white;
+    }
+  }
   
   @media (max-width: 576px) {
     width: 280px;
@@ -130,9 +150,8 @@
       opacity: 0.8;
     }
     
-    &:focus {
+    &:focus:not(:focus-visible) {
       box-shadow: none;
-      outline: none;
     }
   }
 }

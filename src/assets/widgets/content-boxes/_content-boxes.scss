@@ -28,6 +28,20 @@ $widget-spacer: $spacer;
     }
   }
 
+  // The header sets a fixed gray for these two; on colored boxes they follow the text color.
+  .widget-content-wrapper.text-white,
+  .widget-content-wrapper.text-dark {
+    .widget-heading,
+    .widget-subheading {
+      color: inherit;
+      opacity: 1;
+    }
+
+    .widget-subheading {
+      opacity: .9;
+    }
+  }
+
   .widget-content-right {
     margin-left: auto;
   }
@@ -66,16 +80,18 @@ $widget-spacer: $spacer;
 
   .widget-content-right {
     &.widget-content-actions {
-      visibility: hidden;
+      // Not visibility: hidden, which would take the buttons away from the Tab key.
+      pointer-events: none;
       opacity: 0;
       transition: opacity .2s;
     }
   }
 
-  &:hover {
+  &:hover,
+  &:has(:focus-visible) {
     .widget-content-right {
       &.widget-content-actions {
-        visibility: visible;
+        pointer-events: auto;
         opacity: 1;
       }
     }

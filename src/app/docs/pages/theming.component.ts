@@ -15,15 +15,15 @@ export class ThemingComponent {
     ├── components/          # Bootstrap component overrides
     └── themes/
         ├── _layout-variables.scss
-        └── blue-alt/        # an alternate theme variant`;
+        └── blue-alt/        # colors and Bootstrap variables`;
 
   protected readonly runtimeTheme = `// Inject the service and update header / sidebar themes at runtime
 constructor(private config: ConfigService) {}
 
 applyTheme(): void {
   this.config.updateConfig({
-    headerTheme: 'bg-primary',
-    sidebarTheme: 'bg-success',
+    headerTheme: 'bg-primary text-lighter',
+    sidebarTheme: 'bg-dark text-lighter',
   });
 }`;
 }

@@ -1,5 +1,5 @@
-<div class="vh-100 bg-plum-plate bg-animation">
-  <div class="d-flex h-100 justify-content-center align-items-center p-3">
+<div class="min-vh-100 bg-plum-plate bg-animation">
+  <div class="d-flex min-vh-100 justify-content-center align-items-center p-3">
     <div class="w-100 app-login-box" style="max-width: 500px;">
       <!-- Logo -->
       <div class="app-logo-inverse mx-auto mb-4 d-block" style="width: 60px; height: 60px; background-size: contain; background-repeat: no-repeat; background-position: center;"></div>
@@ -14,7 +14,7 @@
           </div>
 
           <!-- Login Form -->
-          <form id="loginForm" (ngSubmit)="onSubmit()" #loginFormRef="ngForm">
+          <form id="loginForm" (ngSubmit)="onSubmit(loginFormRef)" #loginFormRef="ngForm">
             <!-- Email Input -->
             <div class="mb-3">
               <label for="emailInput" class="form-label visually-hidden">Email address</label>
@@ -25,8 +25,12 @@
                 placeholder="Enter email..." 
                 name="email"
                 ngModel
-                required 
+                #email="ngModel"
+                [class.is-invalid]="loginFormRef.submitted && email.invalid"
+                email
+                required
                 autocomplete="email">
+              <div class="invalid-feedback">Enter a valid email address.</div>
               <div class="form-text text-muted small">
                 We'll never share your email with anyone else.
               </div>
@@ -42,8 +46,11 @@
                 placeholder="Enter password..." 
                 name="password"
                 ngModel
-                required 
+                #password="ngModel"
+                [class.is-invalid]="loginFormRef.submitted && password.invalid"
+                required
                 autocomplete="current-password">
+              <div class="invalid-feedback">Enter a password.</div>
             </div>
 
             <!-- Remember Me Checkbox -->

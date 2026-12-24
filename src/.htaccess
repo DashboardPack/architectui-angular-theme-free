@@ -1,7 +1,7 @@
+# Copied into the build by angular.json. Works in the web root and in any subfolder.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /architectui-angular-free/
-  
+
   # Don't rewrite files or directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -12,9 +12,11 @@
 </IfModule>
 
 # Enable CORS for fonts
-<FilesMatch "\.(ttf|ttc|otf|eot|woff|woff2|font.css|css|js)$">
-  Header set Access-Control-Allow-Origin "*"
-</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(ttf|ttc|otf|eot|woff|woff2|css|js)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
 
 # Proper MIME types
 <IfModule mod_mime.c>

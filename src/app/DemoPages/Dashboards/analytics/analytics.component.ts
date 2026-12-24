@@ -17,7 +17,7 @@ export class AnalyticsComponent {
   faAngleUp = faAngleUp;
 
   heading = 'Analytics Dashboard';
-  subheading = 'This is an example dashboard created using build-in elements and components.';
+  subheading = 'This is an example dashboard created using built-in elements and components.';
   icon = 'pe-7s-plane icon-gradient bg-tempting-azure';
 
   slideConfig6 = {
@@ -53,10 +53,6 @@ export class AnalyticsComponent {
     {
       label: 'My First dataset',
       data: [65, 59, 80, 81, 46, 55, 38, 59, 80],
-      datalabels: {
-        display: false,
-      },
-
     }
   ];
 
@@ -64,10 +60,6 @@ export class AnalyticsComponent {
     {
       label: 'My First dataset',
       data: [46, 55, 59, 80, 81, 38, 65, 59, 80],
-      datalabels: {
-        display: false,
-      },
-
     }
   ];
 
@@ -75,10 +67,6 @@ export class AnalyticsComponent {
     {
       label: 'My First dataset',
       data: [65, 59, 80, 81, 55, 38, 59, 80, 46],
-      datalabels: {
-        display: false,
-      },
-
       // Colors now configured in dataset
       backgroundColor: 'rgba(247, 185, 36, 0.2)',
       borderColor: '#f7b924',

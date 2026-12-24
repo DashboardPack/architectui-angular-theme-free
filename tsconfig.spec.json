@@ -9,8 +9,7 @@
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.d.ts",
-    "src/polyfills.ts",
-    "src/test.ts"
+    "src/polyfills.ts"
   ],
   "angularCompilerOptions": {
     "extendedDiagnostics": {

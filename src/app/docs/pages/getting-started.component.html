@@ -5,9 +5,9 @@
 
 <h2>Prerequisites</h2>
 <ul>
-  <li><strong>Node.js</strong> <code>^20.19</code>, <code>^22.12</code>, or <code>&gt;=24</code> (22.x LTS recommended — see <code>.nvmrc</code>)</li>
-  <li><strong>npm</strong> (bundled with Node) or yarn</li>
-  <li><strong>Angular CLI 21+</strong> — optional globally; the local CLI is used via <code>npm run</code> / <code>npx</code></li>
+  <li><strong>Node.js</strong> <code>^22.22.3</code>, <code>^24.15.0</code>, or <code>&gt;=26</code>, the versions Angular 22 supports</li>
+  <li><strong>npm</strong> (bundled with Node)</li>
+  <li>The Angular CLI is part of the project. Run it with <code>npm run</code> or <code>npx ng</code>; a global installation is not needed.</li>
 </ul>
 
 <h2>Installation</h2>
@@ -39,6 +39,8 @@
 </p>
 <app-code-block lang="bash" [code]="generate"></app-code-block>
 <p>
-  Remember to add the new component to the matching feature module and a route.
+  <code>--module</code> adds the component to that feature module, <code>--skip-tests</code>
+  leaves out the test file, which would need the imports of that module too. Then export the component in
+  <code>components.barrel.ts</code> and add a route in <code>app-routing.module.ts</code>.
   See <a routerLink="/docs/folder-structure">Folder Structure</a> for where things live.
 </p>
